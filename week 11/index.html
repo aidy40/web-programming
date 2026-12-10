@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Week 11 | Web Programming</title>
+
+  <style>
+    :root {
+      --bg: #211d20;
+      --surface: #f5eee5;
+      --card: #fffaf3;
+      --text: #30252a;
+      --muted: #82736f;
+      --accent: #8d344b;
+      --border: #e5d8ce;
+      --shadow: 0 8px 25px rgba(0,0,0,.12);
+    }
+
+    body.dark-mode {
+      --bg: #171417;
+      --surface: #292329;
+      --card: #332b32;
+      --text: #f5eee5;
+      --muted: #b9aab0;
+      --accent: #e6a1b2;
+      --border: #493c45;
+      --shadow: 0 8px 25px rgba(0,0,0,.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.6;
+      transition: .3s;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 55px auto;
+      padding: 25px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .back-link {
+      color: #e6b7c2;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .back-link:hover {
+      color: white;
+    }
+
+    .theme-button {
+      border: 1px solid #9b7180;
+      background: transparent;
+      color: #f5eee5;
+      padding: 9px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    header {
+      padding: 45px;
+      background: var(--surface);
+      border-radius: 5px;
+      box-shadow: var(--shadow);
+      margin-bottom: 35px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      color: var(--text);
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.1;
+      margin: 20px 0 12px;
+      max-width: 650px;
+    }
+
+    header p:last-child {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .header-number {
+      position: absolute;
+      right: 35px;
+      bottom: -45px;
+      font-size: 190px;
+      font-weight: bold;
+      color: var(--accent);
+      opacity: .09;
+      line-height: 1;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      color: #f5eee5;
+      font-family: Arial, sans-serif;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading span {
+      font-size: 12px;
+      color: #c4aab2;
+    }
+
+    .assignments {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .assignment {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 25px;
+      min-height: 155px;
+      border-radius: 5px;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .assignment:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .assignment a {
+      display: block;
+      text-decoration: none;
+    }
+
+    .type {
+      color: var(--accent);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .assignment h2 {
+      color: var(--text);
+      font-size: 21px;
+      margin: 13px 0 5px;
+    }
+
+    .assignment p {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .assignment a:hover h2 {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 45px;
+      padding-top: 20px;
+      border-top: 1px solid #57434c;
+      color: #b9a4ab;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        margin: 20px auto;
+        padding: 15px;
+      }
+
+      header {
+        padding: 30px 25px;
+      }
+
+      .assignments {
+        grid-template-columns: 1fr;
+      }
+
+      .header-number {
+        font-size: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← BACK TO WEB PROGRAMMING</a>
+      <button class="theme-button" id="themeToggle">☾ Toggle Theme</button>
+    </div>
+
+    <header>
+      <span class="eyebrow">GACHON UNIVERSITY / WEB PROGRAMMING</span>
+      <h1>React Components<br>& Props.</h1>
+      <p>Week 11 · Exercises, practical tasks and homework.</p>
+      <span class="header-number">11</span>
+    </header>
+
+    <div class="section-heading">
+      <h2>Weekly Coursework</h2>
+      <span>06 ACTIVITIES</span>
+    </div>
+
+    <section class="assignments">
+
+      <div class="assignment">
+        <a href="task1.html">
+          <span class="type">01 / EXERCISE</span>
+          <h2>Profile Card Component</h2>
+          <p>React components and props.</p>
+        </a>
+      </div>
+
+      <div class="assignment">
+        <a href="task2.html">
+          <span class="type">02 / EXERCISE</span>
+          <h2>Notification List</h2>
+          <p>Conditional rendering in React.</p>
+        </a>
+      </div>
+
+      <div class="assignment">
+        <a href="task3.html">
+          <span class="type">03 / EXERCISE</span>
+          <h2>Reusable Card Component</h2>
+          <p>Reusable components and the children prop.</p>
+        </a>
+      </div>
+
+      <div class="assignment">
+        <a href="student-directory.html">
+          <span class="type">04 / TASK 11-A</span>
+          <h2>Student Directory</h2>
+          <p>Student profiles and reusable components.</p>
+        </a>
+      </div>
+
+      <div class="assignment">
+        <a href="course-catalog.html">
+          <span class="type">05 / PRACTICE</span>
+          <h2>Course Catalog</h2>
+          <p>Course information and conditional badges.</p>
+        </a>
+      </div>
+
+      <div class="assignment">
+        <a href="homework.html">
+          <span class="type">06 / HOMEWORK</span>
+          <h2>React Portfolio Gallery</h2>
+          <p>Project gallery, reusable cards and technology filters.</p>
+        </a>
+      </div>
+
+    </section>
+
+    <footer>
+      CHINGUN · WEB PROGRAMMING · GACHON UNIVERSITY · 2026
+    </footer>
+
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+
+      themeToggle.textContent =
+        document.body.classList.contains("dark-mode")
+          ? "☀ Light Theme"
+          : "☾ Toggle Theme";
+    });
+  </script>
+
+</body>
+</html>
