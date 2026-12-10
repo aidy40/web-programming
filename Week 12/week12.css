@@ -1,0 +1,294 @@
+
+/* =====================================
+   PC ELECTRONICS SHOPPING CART
+===================================== */
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.8fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* Product collection */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 17px;
+}
+
+/* Individual PC product card */
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid #d6e8dc;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgba(37, 91, 61, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(37, 91, 61, 0.10);
+}
+
+/* Product pictures */
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: 165px;
+  padding: 10px;
+  object-fit: contain;
+  background: #f3f9f5;
+}
+
+/* Product details */
+
+.product-info {
+  padding: 17px;
+}
+
+.product-info h3 {
+  margin: 0 0 7px;
+  color: #24583c;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.product-info p {
+  margin: 0 0 15px;
+  color: #648a72;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Add to cart button */
+
+.product-info button {
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 9px;
+  background: #245f40;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.product-info button:hover {
+  background: #17452e;
+  transform: translateY(-2px);
+}
+
+/* Shopping cart sidebar */
+
+.cart-sidebar {
+  position: sticky;
+  top: 18px;
+  padding: 21px;
+  border: 1px solid #d6e8dc;
+  border-radius: 15px;
+  background: #f3f9f5;
+}
+
+.cart-sidebar h2 {
+  margin: 0 0 8px;
+  color: #24583c;
+  font-size: 21px;
+}
+
+.cart-items {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+}
+
+.cart-items li {
+  padding: 14px 0;
+  border-top: 1px solid #d6e8dc;
+}
+
+.cart-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cart-item-name {
+  color: #24583c;
+  font-weight: 700;
+}
+
+.cart-item-price {
+  color: #789083;
+  font-size: 13px;
+}
+
+/* Quantity controls */
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cart-quantity button {
+  min-width: 32px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #dcefe2;
+  color: #24583c;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cart-quantity button:hover:not(:disabled) {
+  background: #c7e3d0;
+}
+
+/* Total price */
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border: none;
+  border-radius: 11px;
+  background: #1e5639;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Cart item count */
+
+.cart-count {
+  color: #789083;
+  font-size: 13px;
+}
+
+/* =====================================
+   SHOPPING CART COUNTER
+===================================== */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #d6e8dc;
+  border-radius: 15px;
+  background: #f3f9f5;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(37, 91, 61, 0.08);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 145px;
+  margin-bottom: 15px;
+  padding: 8px;
+  border-radius: 11px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.menu-item h3 {
+  margin: 0 0 7px;
+  color: #24583c;
+  font-size: 16px;
+}
+
+.menu-item .price {
+  margin: 0 0 15px;
+  color: #648a72;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.menu-item .quantity {
+  margin: 5px 0 15px;
+  color: #174b35;
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.menu-item .controls {
+  justify-content: center;
+}
+
+/* Shopping counter total */
+
+.grand-total {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 23px;
+  padding: 23px;
+  border-radius: 14px;
+  background: #1e5639;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* =====================================
+   RESPONSIVE PC STORE LAYOUT
+===================================== */
+
+@media (max-width: 740px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-sidebar {
+    position: static;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 190px;
+  }
+
+  .menu-item img {
+    height: 190px;
+  }
+
+  .grand-total {
+    flex-direction: column;
+  }
+}
