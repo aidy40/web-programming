@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 2 — Task List | Week 12</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 45px 20px;
+      background: #e9f4ee;
+      color: #183c2d;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 35px;
+      color: #39765a;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #173f2d;
+    }
+
+    .page-header {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: #5c9875;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      color: #174b35;
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.15;
+    }
+
+    .page-header > p:last-child {
+      max-width: 580px;
+      color: #668273;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .work-card {
+      padding: 35px;
+      background: #ffffff;
+      border: 1px solid #d6e8dc;
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(37, 91, 61, 0.08);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      color: #204d37;
+      font-size: 22px;
+    }
+
+    .task-badge {
+      padding: 8px 14px;
+      background: #e6f4eb;
+      color: #347451;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .task-form {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 17px;
+      border: 1px solid #cfe1d5;
+      border-radius: 11px;
+      outline: none;
+      background: #f8fcf9;
+      color: #204d37;
+      font-family: inherit;
+      font-size: 15px;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: #559873;
+      box-shadow: 0 0 0 3px rgba(85, 152, 115, 0.13);
+    }
+
+    .text-input::placeholder {
+      color: #9aafa1;
+    }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      background: #286344;
+      color: white;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .add-button {
+      padding: 0 24px;
+      font-size: 14px;
+    }
+
+    .add-button:hover {
+      background: #194a30;
+      transform: translateY(-2px);
+    }
+
+    .list-divider {
+      height: 1px;
+      margin: 25px 0;
+      background: #e7efe9;
+    }
+
+    .list-label {
+      margin-bottom: 15px;
+      color: #668273;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .task-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 15px 17px;
+      background: #f3f9f5;
+      border: 1px solid #e0eee4;
+      border-radius: 12px;
+      color: #315c43;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+      animation: appear 0.25s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .task-list li span {
+      flex: 1;
+    }
+
+    .danger {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      background: #f9e9e7;
+      color: #b94f48;
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .danger:hover {
+      background: #b94f48;
+      color: white;
+    }
+
+    .empty-state {
+      padding: 35px 20px;
+      background: #f5faf6;
+      border: 1px dashed #c6dfce;
+      border-radius: 14px;
+      color: #779180;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .empty-icon {
+      display: block;
+      margin-bottom: 12px;
+      color: #77a98a;
+      font-size: 30px;
+    }
+
+    footer {
+      margin-top: 25px;
+      color: #829c8c;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 25px 14px;
+      }
+
+      .work-card {
+        padding: 22px 17px;
+      }
+
+      .task-form {
+        flex-direction: column;
+      }
+
+      .add-button {
+        padding: 14px;
+      }
+
+      .section-heading h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back-link" href="index.html">← Back to Week 12</a>
+
+    <header class="page-header">
+      <p class="eyebrow">WEEK 12 / EXERCISE 02</p>
+      <h1>My Task List</h1>
+      <p>
+        Keep your daily activities organized. Add new tasks,
+        manage your list, and remove completed or unnecessary items.
+      </p>
+    </header>
+
+    <section class="work-card">
+      <div id="root"></div>
+    </section>
+
+    <footer>REACT STATE · ARRAYS · TASK MANAGEMENT</footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function TaskList() {
+      const [tasks, setTasks] = useState([]);
+      const [input, setInput] = useState('');
+      const [nextId, setNextId] = useState(1);
+
+      function addTask(event) {
+        event.preventDefault();
+
+        const text = input.trim();
+
+        if (!text) return;
+
+        setTasks(previous => [
+          ...previous,
+          { id: nextId, text }
+        ]);
+
+        setNextId(previous => previous + 1);
+        setInput('');
+      }
+
+      function removeTask(id) {
+        setTasks(previous =>
+          previous.filter(task => task.id !== id)
+        );
+      }
+
+      return (
+        <div>
+          <div className="section-heading">
+            <h2>Today's Activities</h2>
+            <span className="task-badge">
+              {tasks.length} {tasks.length === 1 ? 'TASK' : 'TASKS'}
+            </span>
+          </div>
+
+          <form className="task-form" onSubmit={addTask}>
+            <input
+              className="text-input"
+              type="text"
+              value={input}
+              onChange={event => setInput(event.target.value)}
+              placeholder="What do you need to do?"
+              aria-label="New task"
+            />
+
+            <button className="add-button" type="submit">
+              + Add Task
+            </button>
+          </form>
+
+          <div className="list-divider"></div>
+
+          <p className="list-label">YOUR TASKS</p>
+
+          {tasks.length === 0 ? (
+            <div className="empty-state">
+              <span className="empty-icon">＋</span>
+              <strong>Nothing here yet</strong>
+              <p>Add your first task using the field above.</p>
+            </div>
+          ) : (
+            <ul className="task-list" aria-live="polite">
+              {tasks.map(task => (
+                <li key={task.id}>
+                  <span>{task.text}</span>
+
+                  <button
+                    className="danger"
+                    type="button"
+                    onClick={() => removeTask(task.id)}
+                    aria-label={`Remove ${task.text}`}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(
+      document.getElementById('root')
+    ).render(<TaskList />);
+  </script>
+</body>
+</html>
