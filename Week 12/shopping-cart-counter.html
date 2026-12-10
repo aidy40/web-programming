@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Shopping Cart Counter | Week 12</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 40px 20px;
+      background: #e9f4ee;
+      color: #183c2d;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 28px;
+      color: #39765a;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: #173f2d;
+    }
+
+    .page-header {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+      padding: 38px;
+      background: #1e5639;
+      border-radius: 22px;
+      color: white;
+      box-shadow: 0 12px 30px rgba(37, 91, 61, 0.12);
+    }
+
+    .page-header::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      top: -100px;
+      right: -45px;
+      border: 30px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin-bottom: 13px;
+      color: #a8d6b7;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      color: white;
+      font-size: clamp(30px, 5vw, 42px);
+    }
+
+    .page-header > p:last-child {
+      max-width: 650px;
+      color: #d1e8d8;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .work-card {
+      padding: 30px;
+      background: white;
+      border: 1px solid #d6e8dc;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(37, 91, 61, 0.06);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      color: #24583c;
+      font-size: 21px;
+    }
+
+    .section-heading span {
+      color: #829b8c;
+      font-size: 12px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 17px;
+      background: #f3f9f5;
+      border: 1px solid #d8eade;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 20px rgba(37, 91, 61, 0.08);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 155px;
+      margin-bottom: 16px;
+      padding: 8px;
+      background: white;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .menu-item h3 {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+      color: #24583c;
+      font-size: 17px;
+    }
+
+    .price {
+      margin-bottom: 18px;
+      color: #648a72;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .quantity-label {
+      margin-bottom: 6px;
+      color: #8aa092;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .quantity {
+      margin-bottom: 16px;
+      color: #174b35;
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 43px;
+      height: 43px;
+      background: #245f40;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #17452e;
+      transform: scale(1.05);
+    }
+
+    button.secondary {
+      background: #dcefe2;
+      color: #24583c;
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: #c7e3d0;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .grand-total {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 28px;
+      padding: 24px;
+      background: #1e5639;
+      border-radius: 16px;
+      color: white;
+    }
+
+    .total-box {
+      padding: 5px;
+    }
+
+    .total-label {
+      display: block;
+      margin-bottom: 9px;
+      color: #b9ddc5;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .total-value {
+      color: white;
+      font-size: clamp(20px, 4vw, 27px);
+      font-weight: bold;
+    }
+
+    .total-divider {
+      width: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hint {
+      margin-top: 18px;
+      color: #829b8c;
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 20px 0;
+      border-top: 1px solid #d4e6da;
+      color: #829c8c;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 25px 14px;
+      }
+
+      .page-header {
+        padding: 30px 23px;
+      }
+
+      .work-card {
+        padding: 17px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 190px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .grand-total {
+        grid-template-columns: 1fr;
+      }
+
+      .total-divider {
+        width: 100%;
+        height: 1px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back-link" href="index.html">
+      ← Back to Week 12
+    </a>
+
+    <header class="page-header">
+      <p class="eyebrow">PRACTICE CHALLENGE · REACT STATE</p>
+
+      <h1>Shopping Cart Counter</h1>
+
+      <p>
+        Browse PC hardware and gaming accessories.
+        Increase or decrease product quantities, manage your cart,
+        and watch the total price update automatically.
+      </p>
+    </header>
+
+    <section class="work-card">
+      <div id="root"></div>
+    </section>
+
+    <footer>
+      REACT STATE · OBJECTS IN STATE · WEEK 12
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const products = [
+      {
+        id: 1,
+        name: "Gaming Keyboard",
+        price: 79000,
+        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500"
+      },
+      {
+        id: 2,
+        name: "Gaming Mouse",
+        price: 49000,
+        image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"
+      },
+      {
+        id: 3,
+        name: "Gaming Headset",
+        price: 89000,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+      },
+      {
+        id: 4,
+        name: "Gaming Monitor",
+        price: 289000,
+        image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500"
+      },
+      {
+        id: 5,
+        name: "Graphics Card",
+        price: 799000,
+        image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500"
+      },
+      {
+        id: 6,
+        name: "Gaming PC",
+        price: 1499000,
+        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500"
+      }
+    ];
+
+    const money = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "KRW",
+      maximumFractionDigits: 0
+    });
+
+    function ShoppingCart() {
+      const [quantities, setQuantities] = useState({
+        1: 0,
+        2: 0,
+        3: 0,
+        4: 0,
+        5: 0,
+        6: 0
+      });
+
+      function changeQuantity(id, amount) {
+        setQuantities(previous => ({
+          ...previous,
+          [id]: Math.max(0, previous[id] + amount)
+        }));
+      }
+
+      const total = products.reduce(
+        (sum, product) =>
+          sum + product.price * quantities[product.id],
+        0
+      );
+
+      const totalQuantity = Object.values(quantities).reduce(
+        (sum, quantity) => sum + quantity,
+        0
+      );
+
+      return (
+        <div>
+          <div className="section-heading">
+            <h2>PC Components & Accessories</h2>
+            <span>6 PRODUCTS</span>
+          </div>
+
+          <div className="menu-grid">
+            {products.map(product => (
+              <article className="menu-item" key={product.id}>
+
+                <img
+                  className="product-image"
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                />
+
+                <h3>{product.name}</h3>
+
+                <p className="price">
+                  {money.format(product.price)}
+                </p>
+
+                <span className="quantity-label">
+                  QUANTITY
+                </span>
+
+                <p className="quantity" aria-live="polite">
+                  {quantities[product.id]}
+                </p>
+
+                <div className="controls">
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={() => changeQuantity(product.id, -1)}
+                    disabled={quantities[product.id] === 0}
+                    aria-label={`Decrease ${product.name}`}
+                  >
+                    −
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => changeQuantity(product.id, 1)}
+                    aria-label={`Increase ${product.name}`}
+                  >
+                    +
+                  </button>
+                </div>
+
+              </article>
+            ))}
+          </div>
+
+          <div className="grand-total" aria-live="polite">
+
+            <div className="total-box">
+              <span className="total-label">
+                Total Items
+              </span>
+
+              <span className="total-value">
+                {totalQuantity}
+              </span>
+            </div>
+
+            <div className="total-divider"></div>
+
+            <div className="total-box">
+              <span className="total-label">
+                Total Price
+              </span>
+
+              <span className="total-value">
+                {money.format(total)}
+              </span>
+            </div>
+
+          </div>
+
+          <p className="hint">
+            Use + and − to update each product quantity.
+            Quantities cannot go below zero.
+          </p>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(
+      document.getElementById("root")
+    ).render(<ShoppingCart />);
+  </script>
+
+</body>
+</html>
