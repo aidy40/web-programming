@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Week 12 | React State & useState</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 45px 20px;
+      background: #e9f4ee;
+      color: #183c2d;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 35px;
+      color: #39765a;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #173f2d;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 35px;
+      padding: 45px 40px;
+      background: #1e5639;
+      border-radius: 23px;
+      color: white;
+      box-shadow: 0 14px 35px rgba(37, 91, 61, 0.13);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      right: -70px;
+      top: -100px;
+      border: 35px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin-bottom: 15px;
+      color: #a8d6b7;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 18px;
+      color: white;
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.2;
+    }
+
+    .hero-description {
+      max-width: 620px;
+      color: #d1e8d8;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-tag {
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 30px;
+      color: #e1f1e6;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      color: #24583c;
+      font-size: 22px;
+    }
+
+    .section-heading span {
+      color: #789384;
+      font-size: 12px;
+    }
+
+    .assignments {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .assignment {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #d6e8dc;
+      border-radius: 17px;
+      box-shadow: 0 7px 20px rgba(37, 91, 61, 0.045);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .assignment:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 25px rgba(37, 91, 61, 0.10);
+    }
+
+    .assignment a {
+      display: block;
+      min-height: 185px;
+      padding: 25px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .type {
+      display: inline-block;
+      margin-bottom: 17px;
+      padding: 7px 11px;
+      background: #e6f4eb;
+      border-radius: 30px;
+      color: #39765a;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1.3px;
+    }
+
+    .assignment h3 {
+      margin-bottom: 10px;
+      color: #24583c;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .assignment p {
+      color: #789083;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .assignment-arrow {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 13px;
+      color: #5c9875;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .homework {
+      grid-column: span 2;
+      background: #f3f9f5;
+      border-color: #c9e1d0;
+    }
+
+    .homework .type {
+      background: #d9eddf;
+    }
+
+    .homework a {
+      min-height: 170px;
+    }
+
+    .homework h3 {
+      color: #174b35;
+    }
+
+    footer {
+      margin-top: 35px;
+      padding: 22px 0;
+      border-top: 1px solid #d4e6da;
+      color: #829c8c;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 25px 14px;
+      }
+
+      .hero {
+        padding: 32px 23px;
+      }
+
+      .assignments {
+        grid-template-columns: 1fr;
+      }
+
+      .homework {
+        grid-column: span 1;
+      }
+
+      .assignment a,
+      .homework a {
+        min-height: auto;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back-link" href="../index.html">
+      ← Back to Web Programming
+    </a>
+
+    <header class="hero">
+      <p class="eyebrow">
+        GACHON UNIVERSITY · WEB PROGRAMMING
+      </p>
+
+      <h1>React State & the useState Hook</h1>
+
+      <p class="hero-description">
+        Week 12 explores how React manages changing information.
+        Practice state updates, interactive components, arrays,
+        and sharing data between components.
+      </p>
+
+      <div class="hero-bottom">
+        <span class="hero-tag">WEEK 12</span>
+        <span class="hero-tag">REACT FUNDAMENTALS</span>
+      </div>
+    </header>
+
+    <div class="section-heading">
+      <h2>Course Activities</h2>
+      <span>06 assignments</span>
+    </div>
+
+    <section class="assignments" aria-label="Week 12 assignments">
+
+      <article class="assignment">
+        <a href="counter-history.html">
+          <span class="type">CODE CHALLENGE</span>
+          <h3>Counter with History</h3>
+          <p>
+            Increment, decrement, reset, view the last five
+            values, and undo previous changes.
+          </p>
+          <span class="assignment-arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="assignment">
+        <a href="exercise-1.html">
+          <span class="type">EXERCISE 01</span>
+          <h3>Toggle Visibility</h3>
+          <p>
+            Use boolean state to show and hide information
+            with an interactive button.
+          </p>
+          <span class="assignment-arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="assignment">
+        <a href="exercise-2.html">
+          <span class="type">EXERCISE 02</span>
+          <h3>Task List Manager</h3>
+          <p>
+            Add new tasks, remove existing items,
+            and manage a list using React array state.
+          </p>
+          <span class="assignment-arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="assignment">
+        <a href="exercise-3.html">
+          <span class="type">EXERCISE 03</span>
+          <h3>Player Scoreboard</h3>
+          <p>
+            Share state between two PlayerScore components
+            using the parent ScoreBoard component.
+          </p>
+          <span class="assignment-arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="assignment">
+        <a href="shopping-cart-counter.html">
+          <span class="type">PRACTICE CHALLENGE</span>
+          <h3>Shopping Cart Counter</h3>
+          <p>
+            Practice product quantities, cart controls,
+            and calculating a shopping total.
+          </p>
+          <span class="assignment-arrow">↗</span>
+        </a>
+      </article>
+
+      <article class="assignment homework">
+        <a href="homework.html">
+          <span class="type">HOMEWORK PROJECT</span>
+          <h3>Interactive Shopping Cart</h3>
+          <p>
+            Browse PC hardware and gaming accessories.
+            Add products, adjust quantities, remove items,
+            and calculate the total price dynamically.
+          </p>
+          <span class="assignment-arrow">↗</span>
+        </a>
+      </article>
+
+    </section>
+
+    <footer>
+      WEB PROGRAMMING · GACHON UNIVERSITY · WEEK 12
+    </footer>
+
+  </main>
+</body>
+</html>
